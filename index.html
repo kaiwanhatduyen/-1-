@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Tiếng Nhật - Quên Ví</title>
+    <style>
+        body { font-family: sans-serif; background: #f0f2f5; display: flex; justify-content: center; padding: 20px; }
+        .card { background: white; max-width: 600px; width: 100%; padding: 20px; border-radius: 10px; shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .audio-box { background: #e9ecef; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center; }
+        audio { width: 100%; }
+        .status-msg { font-size: 0.8em; margin-top: 5px; color: #666; }
+        .dialogue { line-height: 1.6; }
+        .line { margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 5px; }
+        .suzuki { color: #0056b3; font-weight: bold; }
+        .kinoshita { color: #c82333; font-weight: bold; }
+        .jp { font-size: 1.1em; display: block; }
+        .vn { color: #6c757d; font-size: 0.9em; font-style: italic; }
+        .error-alert { color: red; font-weight: bold; display: none; margin-top: 10px; border: 1px solid red; padding: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2 style="text-align: center;">Bài nghe: Quên Ví</h2>
+
+    <div class="audio-box">
+        <audio id="myAudio" controls>
+            <source src="audio.mp3" type="audio/mpeg">
+            Trình duyệt không hỗ trợ nghe.
+        </audio>
+        <div id="errorMessage" class="error-alert">LỖI: Không tìm thấy file "audio.mp3". Hãy kiểm tra lại tên file và vị trí!</div>
+        <div class="status-msg">Nhấn Play để bắt đầu nghe</div>
+    </div>
+
+    <div class="dialogue">
+        <div class="line">
+            <span class="suzuki">鈴木：</span>
+            <span class="jp">あー、はらへった. めし、食いに行こっか.</span>
+            <span class="vn">A, đói bụng quá. Đi ăn cơm không?</span>
+        </div>
+        <div class="line">
+            <span class="kinoshita">木下：</span>
+            <span class="jp">うん. …あれ？</span>
+            <span class="vn">Ừm. ...Ơ kìa?</span>
+        </div>
+        <div class="line">
+            <span class="suzuki">鈴木：</span>
+            <span class="jp">ん？</span>
+            <span class="vn">Hử?</span>
+        </div>
+        <div class="line">
+            <span class="kinoshita">木下：</span>
+            <span class="jp">うわー. やっベー.</span>
+            <span class="vn">Oa. Thôi xong rồi.</span>
+        </div>
+        <div class="line">
+            <span class="suzuki">鈴木：</span>
+            <span class="jp">どうかした？</span>
+            <span class="vn">Có chuyện gì vậy?</span>
+        </div>
+        <div class="line">
+            <span class="kinoshita">木下：</span>
+            <span class="jp">うん. 財布、忘れてきたみたい.</span>
+            <span class="vn">Ừm. Hình như tớ quên ví mất rồi.</span>
+        </div>
+        <div class="line">
+            <span class="suzuki">鈴木：</span>
+            <span class="jp">え？ でも、どうやって大学まで来たの？</span>
+            <span class="vn">Hả? Nhưng mà cậu đến trường bằng cách nào?</span>
+        </div>
+        <div class="line">
+            <span class="kinoshita">木下：</span>
+            <span class="jp">あー、定期あるから.</span>
+            <span class="vn">À, vì tớ có vé tháng mà.</span>
+        </div>
+        <div class="line">
+            <span class="suzuki">鈴木：</span>
+            <span class="jp">あっ、そっか.</span>
+            <span class="vn">À, ra vậy.</span>
+        </div>
+        <div class="line">
+            <span class="kinoshita">木下：</span>
+            <span class="jp">悪いけど、お金貸してくれない？ 昼ごはん買うお金ないから. 1000円あれば十分だし.</span>
+            <span class="vn">Ngại quá nhưng cho tớ mượn ít tiền được không? Tớ không có tiền ăn trưa. 1000 yên là đủ rồi.</span>
+        </div>
+        <div class="line">
+            <span class="suzuki">鈴木：</span>
+            <span class="jp">それがさ…、貸してあげたいんだけど、今、持ち合わせがないんだよ. バイト代入るの、来週でさ. ごめん.</span>
+            <span class="vn">Cái đó thì... tớ muốn cho mượn lắm nhưng giờ không có sẵn tiền mặt. Tuần sau mới có lương làm thêm. Xin lỗi nhé.</span>
+        </div>
+        <div class="line">
+            <span class="kinoshita">木下：</span>
+            <span class="jp">そっか. じゃ、いいよ. 誰か他の人に頼んでみるよ.</span>
+            <span class="vn">Vậy à. Thế thôi vậy. Để tớ thử nhờ người khác xem sao.</span>
+        </div>
+        <div class="line">
+            <span class="suzuki">鈴木：</span>
+            <span class="jp">うん、ほんと. 悪いな.</span>
+            <span class="vn">Ừ, thật sự xin lỗi cậu nhé.</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Đoạn code kiểm tra xem file có lỗi không
+    var audio = document.getElementById('myAudio');
+    audio.onerror = function() {
+        document.getElementById('errorMessage').style.display = 'block';
+    };
+</script>
+
+</body>
+</html>
